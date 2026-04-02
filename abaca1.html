@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABACA 1</title>
+<link rel="stylesheet" href="css/EVENT.css">
+</head>
+<body class="display-mode">
+
+<div id="viewer">
+  <img id="viewerImg" alt="Display Image">
+</div>
+
+<script>
+const displayName = "ABACA 1"; // change per display page
+const viewerImg = document.getElementById('viewerImg');
+
+function updateDisplay() {
+  const displays = JSON.parse(localStorage.getItem('displays')) || {};
+  const images = displays[displayName] || [];
+  if (images.length > 0) {
+    viewerImg.src = images[0]; // always show current image
+  }
+}
+
+// Update every 1 second so admin changes reflect live
+setInterval(updateDisplay, 1000);
+updateDisplay();
+
+// Optional fullscreen
+document.documentElement.requestFullscreen().catch(()=>{});
+</script>
+
+</body>
+</html>

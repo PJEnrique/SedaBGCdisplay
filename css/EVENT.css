@@ -1,0 +1,233 @@
+/* Upload Label */
+.upload-label {
+  display: inline-block;
+  padding: 16px 24px;
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+  color: #f1f5f9;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+
+.upload-label:hover {
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  transform: scale(1.08);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.5);
+}
+
+/* Hide actual input */
+#upload {
+  display: none;
+}
+
+/* Body */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: #0f172a;
+  color: #f1f5f9;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  background: linear-gradient(145deg, #1e293b, #111827);
+  position: fixed;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 3px 0 12px rgba(0,0,0,0.6);
+  border-right: 2px solid #3b82f6;
+}
+
+.sidebar h2 {
+  margin-bottom: 20px;
+  color: #3b82f6;
+  font-size: 1.9rem;
+  text-align: center;
+  text-shadow: 0 0 8px rgba(59,130,246,0.7);
+}
+
+.sidebar button {
+  width: 100%;
+  padding: 14px 0;
+  margin: 6px 0;
+  border: none;
+  border-radius: 12px;
+  background: #1e293b;
+  color: #f1f5f9;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+}
+
+.sidebar button:hover {
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+}
+
+.sidebar button.danger {
+  background: #dc2626;
+  box-shadow: 0 6px 12px rgba(220,38,38,0.4);
+}
+
+.sidebar button.danger:hover {
+  background: linear-gradient(90deg, #f87171, #ef4444);
+  transform: scale(1.05);
+}
+
+/* Main Content */
+.main {
+  margin-left: 280px;
+  padding: 40px;
+  height: calc(100vh - 40px);
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* Custom Scrollbar */
+.main::-webkit-scrollbar {
+  width: 10px;
+}
+.main::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+}
+.main::-webkit-scrollbar-thumb {
+  background-color: #3b82f6;
+  border-radius: 10px;
+  border: 2px solid rgba(0,0,0,0);
+  background-clip: padding-box;
+}
+.main { scroll-behavior: smooth; }
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+}
+
+.gallery img:hover {
+  transform: scale(1.07);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.6);
+}
+
+/* DISPLAY MODE (kept intact) */
+.display-mode {
+  background: black;
+  margin: 0;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+#viewer {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#viewer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* fill fullscreen portrait, crop if needed */
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.88);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.overlay:not(.hidden) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Assign Box */
+.assignBox {
+  background: linear-gradient(135deg, #1e293b, #111827);
+  padding: 35px 50px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.75);
+  animation: popIn 0.3s ease forwards;
+}
+
+.assignBox h3 {
+  margin-bottom: 22px;
+  color: #3b82f6;
+  font-size: 1.4rem;
+  text-shadow: 0 0 10px rgba(59,130,246,0.6);
+}
+
+.assignBox button {
+  margin: 10px;
+  padding: 14px 22px;
+  font-size: 1rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  background: #3b82f6;
+  color: #f1f5f9;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+}
+
+.assignBox button:hover {
+  background: #60a5fa;
+  transform: scale(1.08);
+}
+
+.assignBox .cancel {
+  background: #dc2626;
+  box-shadow: 0 6px 14px rgba(220,38,38,0.4);
+}
+
+.assignBox .cancel:hover {
+  background: #f87171;
+  transform: scale(1.08);
+}
+
+/* Keyframes for pop-in overlay */
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signage Dashboard</title>
+<link rel="stylesheet" href="css/EVENT.css">
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <h2>📺 Signage Dashboard</h2>
+  <div class="sidebar-buttons">
+    <button onclick="openDisplay('ABACA 1')">ABACA 1</button>
+    <button onclick="openDisplay('ABACA 2')">ABACA 2</button>
+    <button onclick="openDisplay('ABACA 3')">ABACA 3</button>
+    <button onclick="openDisplay('JUSI')">JUSI</button>
+    <button onclick="openDisplay('ABEL')">ABEL</button>
+    <button class="danger" onclick="clearAll()">Clear All</button>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+  <h1>Content Manager</h1>
+
+  <label for="upload" class="upload-label">
+    <span>📤 Upload Images</span>
+  </label>
+  <input type="file" id="upload" multiple accept="image/*">
+
+  <div id="gallery" class="gallery"></div>
+</div>
+
+<!-- Overlay for assigning displays -->
+<div id="assignOverlay" class="overlay hidden">
+  <div class="assignBox">
+    <h3>Assign Image to Display</h3>
+    <div class="display-buttons">
+      <button onclick="assignDisplay('ABACA 1')">ABACA 1</button>
+      <button onclick="assignDisplay('ABACA 2')">ABACA 2</button>
+      <button onclick="assignDisplay('ABACA 3')">ABACA 3</button>
+      <button onclick="assignDisplay('JUSI')">JUSI</button>
+      <button onclick="assignDisplay('ABEL')">ABEL</button>
+    </div>
+    <button class="cancel" onclick="closeOverlay()">Cancel</button>
+  </div>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>
